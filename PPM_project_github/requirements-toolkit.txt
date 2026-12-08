@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+streamlit
+graphviz
+pm4py

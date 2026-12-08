@@ -1,0 +1,73 @@
+Appl. Sci. 2022, 12, 8192 11 of 31
+• BPIC2017: This event log records instances of loan application processes in a Dutch
+ﬁnancial institution.
+These vary with respect to the referenced domain (healthcare, government, and bank-
+ing), the number of cases (i.e., process instances), and the number of events per case.
+The chosen event logs further vary in the number of static and dynamic attributes, the num-
+ber of categorical attributes, and as a result, the number of categorical levels available in
+each categorical attribute. We believe that these three logs represent a comprehensive basis
+for our experiments with respect to the ﬁve event logs that were left out. Choices in the
+data dimension are mainly impacted by the issues that need to be studied in RQ1.
+The focus of our study is to analyze explainability of outcome predictions, i.e., to
+explain predictions of how a running process instance will terminate. Outcome predictions
+answer a speciﬁc question driven by the labels of the process instances, which are stored
+either in the training part of the event log or in its relevant testing event log. Outcome
+prediction is usually a binary classiﬁcation problem [2]. In order to use the three chosen
+event logs in our experiments, we applied the same labelling functions deﬁned in [ 2]
+to classify each process instance into one of two classes, i.e., a binary classiﬁcation task.
+Regarding Sepsis, patients were classiﬁed according to
+• whether a patient returned to the emergency room within 28 days of discharge in
+Sepsis1, and
+• whether a patient was admitted to intensive care in Sepsis2.
+Process instances in Trafﬁc_ﬁnes are binary classiﬁed according to whether the ﬁne was
+repaid in full or was sent for credit collection. Furthermore, instances from the BPIC2017
+event log are classiﬁed by whether the loan application was accepted or refused, resulting in
+BPIC2017_Accepted and BPIC2017_Refused event logs. As a result of applying these labelling
+functions, the number of considered event logs increased from three to ﬁve. A predictive
+model built for this classiﬁcation task was then used to predict the labels we created in
+this step.
+We chose event logs with different positive class ratios varying between <1% and
+47% to study the effects of imbalanced event logs on explanations of different granularity.
+Table 4 shows basic statistics of the event logs used in our experiments. All event logs were
+cleaned and transformed according to the rules suggested by the framework presented in [2].
+For example, traces were cut before the event used in the labelling step. Moreover, the event
+logs were enriched with derived attributes, e.g., the number of concurrently running cases
+at the time of executing the current event. Other examples of derived attributes include the
+position of an event in the case and the weekday, hour, and month, which were extracted
+based on the timestamp of each event. In order to avoid a dimensionality explosion after
+the encoding step, for each categorical attribute, category levels that appeared more than
+ten times were the only ones kept. Those not meeting this requirement were ﬁltered out
+and replaced with the word “other” in the event log.
+Table 4. Event logs statistics.
+Event log #Traces Short.
+Trace len.
+Avg.
+Trace len.
+Long.
+Trace len.
+Max
+prfx len.
+#Case
+Variants
+%pos
+Class
+#Event
+Class
+# Static
+Col
+# Dynamic
+Cols #Cat Cols #num Cols #Cat Levels
+Static Cols
+#Cat Levels
+Dynamic Cols
+Sepsis1 776 5 14 185 20 703 0.0026 14 24 13 28 14 76 38
+Sepsis2 776 4 13 60 13 650 0.14 14 24 13 28 14 76 39
+Trafﬁc_ﬁnes 129615 2 4 20 10 185 0.455 10 4 14 13 11 54 173
+BPIC2017_Accepted 31413 10 35 180 20 2087 0.41 26 3 20 12 13 6 682
+BPIC2017_Refused 31413 10 35 180 20 2087 0.12 26 3 20 12 13 6 682
+The analyses related to this dimension are intended to pinpoint the data characteristics
+and relations that may affect the patterns learned by a predictive model. Types of analysis
+in this dimension include:
+• Correlations analysis. Correlation coefﬁcient constitutes a measurement used to
+describe the degree to which two variables are linearly related [ 23]. It takes values
+between−1 and 1, with higher values indicating a stronger relationship. The sign
